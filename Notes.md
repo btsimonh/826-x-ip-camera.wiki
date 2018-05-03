@@ -102,4 +102,21 @@ echo >>dev_init.sh
 ```
 
 
+# Attempts to boot with SD card as root filesystem.
+
+If the FS partition is put on an SD card, the camera will boot from it using:
+
+```
+sf probe 0:0
+run lm
+setenv bootargs mem=128M gmmem=90M console=ttyS0,115200 user_debug=31 init=/squashfs_init root=/dev/mmcblk0p1 rootfstype=squashfs rootwait panic=10
+bootm 0x2000000
+```
+
+BUT....  a modified squashfs did not boot.  At this point until further investigation, it could be that I'm using the wrong squashfs (from the SDK?), or that the FS in this camera is checksummed/crced or otherwise protected from modification.
+
+One assumes that in fact, we could put the SDK version of the kernel, and a new suqashfs on a card, and it should work.  
+
+Note that the original firmware seems to destroy an SD card which has two partitions on it (some form of SD card 'repair').
+
 Enjoy :).
