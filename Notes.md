@@ -73,6 +73,8 @@ Copy the new JFFS2 image back to the camera as described above.
 
 When booted, the camera will abort starting, and allow login as root/no password.
 
+## I ASSUME that the JFFS2 partition contains private information, so don't publish it!
+
 # Root access when camera is running
 
 Once booted, I did a really crass mod to get telnetd and root access every boot:
