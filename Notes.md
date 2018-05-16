@@ -1,3 +1,11 @@
+# Root Telnet
+
+ok, root telnet access can be obtained using the modified upgrade file(s) here:
+
+[upgrade_hacks](https://github.com/btsimonh/826-x-ip-camera/tree/master/upgrade_hacks)
+
+For those who want to get into more detail, read on....
+
 # Serial Access
 
 See images page for connection details.
