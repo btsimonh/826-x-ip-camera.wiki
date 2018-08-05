@@ -10,6 +10,8 @@ e.g. on my LEDE router, I ran
 
 (redirection avoided packets being dropped).
 
+I rebooted the camera quickly after starting the upgrade, so that the upgrade did not complete.
+
 And got:
 
 ```
