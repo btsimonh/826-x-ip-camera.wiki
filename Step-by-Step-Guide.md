@@ -1,5 +1,6 @@
-ATTENTION: This guide is currently under development and incomplete. Any use under
-IMPORTANT: All information here without guarantee and at your own risk!
+**ATTENTION:** This guide is currently under development and incomplete.
+
+**IMPORTANT:** All information here without guarantee and at your own risk!
 
 # Step by Step Guideline to hack your CAM
 
@@ -23,11 +24,11 @@ IMPORTANT: All information here without guarantee and at your own risk!
 
 1. Locate the serial port (see picture). The exact location can vary, but it number and order of the pin usually does match.
 2. Solder the wires to the PCB and connect it to the UART-USB adapter. Depending on the labeling of your adapter you may have to connect RX of the adapter with RX of the cam and vice versa
-3. Open a terminal app, and set the baud rate to 115.200, 1 Stop-Bit, 8 Data-Bit and no party check (SW neither HW).
+3. Open a terminal app, and set the baud rate to 115.200bps, 1 stop-bit, 8 data-bit and no party check (SW neither HW).
 
-**Connect to the device**
+### Connect to the device
 
-For the step it might be helpful to get a second pair of hands. Depending on the settings of &quot;uboot&quot; the timeout may be set to 0. I also observed that connecting the serial port before powering up can prevent the CAM to boot. In this case you need to the following to get access:
+For the step it might be helpful to get a second pair of hands. Depending on the settings of uboot the timeout may be set to 0. I also observed that connecting the serial port before powering up can prevent the CAM to boot. In this case you need to the following to get access:
 
 1. Unplug the UART from the adapter
 2. One should power the CAM
@@ -37,10 +38,10 @@ For the step it might be helpful to get a second pair of hands. Depending on the
 A successful &quot;break in&quot; looks like this:
 ![](https://github.com/NightDragon1/Misc/raw/master/GM8136_IPCAM/gm8136_01.jpg)
 
-## Download Firmware
+### Download Firmware
 
 1. Insert the SD-Card into the CAM and give the device some time to settle.
-2. Read the complete 16Mbyte flash into RAM at 0x2000000, this may take a few seconds:
+2. Read the complete 16Mbyte flash into RAM at `0x2000000`, this may take a few seconds:
 `sf read 0x02000000 0 1000000`
 
 3. Copy the data from the RAM to the SD-Card
@@ -50,8 +51,8 @@ A successful &quot;break in&quot; looks like this:
 `MMC write: dev # 0, block # 0, count 32768 ... 32768 blocks write: OK`
 
 1. Eject the card from the CAM and insert it into your card reader.
-2. Take care – Windows may now complain about a &quot;unformatted&quot; device – don&#39;t format it by canceling the dialog.
-3. Copy the sd-card with an appurtenant tool (e.g. HDD Raw Copy Tool (Windows), Roadkill Disk imager (Windows), dd (Linux), ...). Once the tool copied over 16MB you can abort the copy process.
+2. Take care: Windows may now complain about a non-formatted device – don't format it by canceling the dialog.
+3. Copy the SD -card with an appurtenant tool (e.g. HDD Raw Copy Tool (Windows), Roadkill Disk imager (Windows), dd (Linux), ...). Once the tool copied over 16MB you can abort the copy process.
 
 ## Reading the partition table
 
@@ -62,39 +63,39 @@ There are two ways to gather the partition data:
 
 ### Via Boot dump:
 
-1. Connect the UART adapter to your CAM. If your CAM doesn&#39;t want to boot with the adapter being connected, you&#39;ll have to wait little while after powering the CAM before connecting it, usually its about 1 to 2 sec.
+1. Connect the UART adapter to your CAM. If your CAM doesn't want to boot with the adapter being connected, you'll have to wait little while after powering the CAM before connecting it, usually its about 1 to 2 sec.
 
-2. Let it boot. At a specific point you&#39;ll see something like this rushing by:
+2. Let it boot. At a specific point you'll see something like this rushing by:
 
 ![](https://github.com/NightDragon1/Misc/raw/master/GM8136_IPCAM/gm8136_02.jpg)
 
-3. The MTD partitions are what we are looking for. The End of the first partition, here called &quot;UBOOT&quot; is the start of the second partition &quot;LINUX&quot;.
-4. Be aware that the end addresses are part of the subsequent partition. In our example the start of the second partition is at address 0x060000. So, the last data address of the of the first partition is one address below 0x060000, so 0x05FFFF.
+3. The MTD partitions are what we are looking for. The End of the first partition, here called "UBOOT" is the start of the second partition "LINUX".
+4. Be aware that the end addresses are part of the subsequent partition. In our example the start of the second partition is at address `0x060000`. So, the last data address of the of the first partition is one address below `0x060000`, so `0x05FFFF`.
 3. The size of a partition is the end address minus the end address.
 
 ### Analyzing the Image
 
-1. Open the sd-card image file in HxD via menu &quot;Extras&quot; – &quot;Open disk image…&quot;. The editor will suggest a sector size of 512, and that&#39;s fine for us, so just confirm.
-2. Set the &quot;Bytes per line&quot; to toolbar to &quot;20&quot;. That makes reading the partition table much easier.
+1. Open the sd-card image file in HxD via menu "Extras" – "Open disk image…". The editor will suggest a sector size of 512, and that's fine for us, so just confirm.
+2. Set the "Bytes per line" to toolbar to 20. That makes reading the partition table much easier.
 
 ![](https://github.com/NightDragon1/Misc/raw/master/GM8136_IPCAM/gm8136_03.jpg)
 
-For several steps it&#39;s important to know the exact size of the table as we are going to replace the USER0 partition with our own data. The start address of the first partition is located from 0x16 to 0x18 (highlighted range)
+For several steps it's important to know the exact size of the table as we are going to replace the `USER0 `partition with our own data. The start address of the first partition is located from `0x16 `to `0x18 `(highlighted range)
 
 ![](https://github.com/NightDragon1/Misc/raw/master/GM8136_IPCAM/gm8136_04.jpg)
 
-I&#39;m not jet sure what the rest of the bytes does. It looks like the size of the partition is in Byte 0x20and 0x21, but a trailing byte would be missing. Maybe something like Endianness? Not sure jet.
+I'm not jet sure what the rest of the bytes does. It looks like the size of the partition is in Byte `0x20 `and `0x21`, but a trailing byte would be missing. Maybe something like Endianness? Not sure jet.
 
 ![](https://github.com/NightDragon1/Misc/raw/master/GM8136_IPCAM/gm8136_05.jpg)
 
-So the 1. partition starts at address 0x010000. The start addresses of the second partition can be found below the first address, and so on. Finally, we get the following data:
+So the 1. partition starts at address `0x010000`. The start addresses of the second partition can be found below the first address, and so on. Finally, we get the following data:
 
-Start address 2. partition 0x060000, called "LINUX"
-Start address 3. partition 0x300000, called "FS"
-Start address 4. partition 0x900000, called "USER0"
-Start address 5. partition 0xFF0000, called "USER1"
+Start address 2. partition `0x060000`, called "LINUX"
+Start address 3. partition `0x300000`, called "FS"
+Start address 4. partition `0x900000`, called "USER0"
+Start address 5. partition `0xFF0000`, called "USER1"
 
-If we expect the size being in byte 0x20 and 0x21 and add a trailing byte, we get the following for size of 1. partition 0x050000. The End Address is calculated as follows: Start address + size -1 = end address. Doing this for all addresses we get the following table:
+If we expect the size being in byte `0x20 `and `0x21 `and add a trailing byte, we get the following for size of 1. partition `0x050000`. The End Address is calculated as follows: Start address + size -1 = end address. Doing this for all addresses we get the following table:
 
 Whatever way you follow, according our example we get the following table:
 
@@ -108,21 +109,21 @@ Part Nr. | Start | Size | End
 
 ## Check your results
 
-You can test your results by continue investigation of the image. If you jump to 0x010000 you should find the start of the data of the first partition. Usually the previous area is not filled up and so some empty can be found. (indicated as 0x00 or 0xFF). It should look something like this:
+You can test your results by continue investigation of the image. If you jump to `0x010000 `you should find the start of the data of the first partition. Usually the previous area is not filled up and so some empty can be found. (indicated as subsequent bytes filled with `0xFF`). It should look something like this:
 
 ![](https://github.com/NightDragon1/Misc/raw/master/GM8136_IPCAM/gm8136_06.jpg)
 
 ## Extract the USER0 Partition
 
-Our target is the USER0 Partition, in this example starting at 0x900000 and ending 0xFEFFFF at. We need now to copy the data to a single file. I did this using HxD.
+Our target is the USER0 Partition, in this example starting at `0x900000 `and ending `0xFEFFFF `at. We need now to copy the data to a single file. I did this using HxD.
 
 1. Open the image file, if not already done
 2. Go to &quot;Edit&quot; and &quot;Select Block…&quot;
-3. enter the start and end address from the USER0 partition (Remember: The end address is the start address minus one). In our example Start = 0x900000 and End = 0xFEFFFF.
-4. Press &quot;OK&quot; – now the related data is selected.
-5. Right click on the selected blocks and chose &quot;copy&quot;
+3. enter the start and end address from the USER0 partition (Remember: The end address is the start address minus one). In our example Start = `0x900000` and End = `0xFEFFFF`.
+4. Press "OK" – now the related data is selected.
+5. Right click on the selected blocks and chose "Copy"
 6. Press Ctrl+n to create a new file
-7. Insert the content by Ctrl+v – you&#39;ll get a warning – confirm it by pressing &quot;OK&quot;
+7. Insert the content by Ctrl+v – you'll get a warning – confirm it by pressing "OK"
 8. Check if you copied the right stuff.
 9. Save the file.
 
