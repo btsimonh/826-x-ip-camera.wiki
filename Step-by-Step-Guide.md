@@ -166,7 +166,9 @@ Once you activated the development mode you can create a script, which resets th
  1. Activate the development mode
  2. login to the device and change to /dev_data by executing `cd /dev_data`
  3. run the following script (copy and paste it to the terminal, press enter after the last line)
-```echo "#!/bin/sh" >>dev_pwd.sh
+
+```
+echo "#!/bin/sh" >>dev_pwd.sh
 echo while true >>dev_pwd.sh
 echo do >>dev_pwd.sh
 echo   echo setting root pwd to root >>dev_pwd.sh
@@ -174,11 +176,12 @@ echo   "echo \"root:root\"|chpasswd" >>dev_pwd.sh
 echo   sleep 10 >>dev_pwd.sh
 echo done >>dev_pwd.sh
 echo  >>dev_pwd.sh
-
 echo "/mnt/mtd/dev_data/dev_pwd.sh &" >>dev_init.sh
-echo >>dev_init.sh```
- 4. execute `chmod +x /mnt/mtd/dev_data/dev_pwd.sh` to make it executable
- 5. execute `reboot`, wait a few seconds and unplug the CAM
- 6. repower the CAM
+echo >>dev_init.sh
+```
+
+4. execute `chmod +x /mnt/mtd/dev_data/dev_pwd.sh` to make it executable
+5. execute `reboot`, wait a few seconds and unplug the CAM
+6. powre the CAM again
 Now you can login via UART adapter / terminal app or if you created the file for telnet via `telnet ip-of-the-cam 9527`.
 You may have to try several times. It's a competition between the reset script above the and script randomly changing the the password.
