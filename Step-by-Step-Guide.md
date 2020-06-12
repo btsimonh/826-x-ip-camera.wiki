@@ -163,7 +163,6 @@ You'll see a output tell you how many bytes have been updated, how many (unchang
 
 ## Workaround to gain root access
 Once you activated the development mode you can create a script, which resets the root password periodically.
-NOTE: This didn't work for me and some investigation needs to be done.
  1. Activate the development mode
  2. login to the device and change to /dev_data by executing `cd /dev_data`
  3. run the following script (copy and paste it to the terminal, press enter after the last line)
@@ -178,3 +177,8 @@ echo  >>dev_pwd.sh
 
 echo "/mnt/mtd/dev_data/dev_pwd.sh &" >>dev_init.sh
 echo >>dev_init.sh```
+ 4. execute `chmod +x /mnt/mtd/dev_data/dev_pwd.sh` to make it executable
+ 5. execute `reboot`, wait a few seconds and unplug the CAM
+ 6. repower the CAM
+Now you can login via UART adapter / terminal app or if you created the file for telnet via `telnet ip-of-the-cam 9527`.
+You may have to try several times. It's a competition between the reset script above the and script randomly changing the the password.
