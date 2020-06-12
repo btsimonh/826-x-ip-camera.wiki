@@ -2,7 +2,7 @@
 
 **IMPORTANT:** All information here without guarantee and at your own risk!
 
-# Step by Step Guideline to hack your CAM
+# Step by Step guide to hack your CAM
 
 ## What you need
 
@@ -127,5 +127,36 @@ Our target is the USER0 Partition, in this example starting at `0x900000 `and en
 8. Check if you copied the right stuff.
 9. Save the file.
 
-## Manipulating the file
+## Manipulating the USER0 image
 For this step I highly recommend to use any Linux. If so, you'll need the kernel modules `mtdram` and `mtdblock` available on it. I used Ubuntu 20.04 desktop.
+
+1. Copy the file to linux
+2. Open a terminal or console. 
+3. load mtd and mtdblock with the following commands:
+`sudo modprobe mtdram total_size=xxx`, where xx must match your partition size (take the size, convert it to decimal and divide it by 1024). In our case it's the size is 16319: so `sudo modprobe mtdram total_size=16319`
+4. Load the block driver, by executing `sudo pordprobe mtdblock`
+5. Copy the file into the new created mtdblock: `sudo dd if=/path/to/user0.img of=/dev/mtdblock0`
+6. Create a working directory `mkdir fs`
+7. Mount the block device. The Image is a JFFS2 file-system: `sudo mount -t jffs2 /dev/mtdblock0 ./fs`
+8. Enter the directory `cd ./fs`
+
+### Depending on your goal  you can do now the following
+* You can enable telnet by creating a empty file called "flag_debug_telnet", doing this: `touch ./flag_debug_telnet`. these will allow you to connect to your CAM via telnet, port 9527 (`telnet ip-of-the-cam 9527`).
+* You can enable the development mode by creating an empty file called "flag_debug_dev_start", doing this: `touch ./flag_debug_dev_start`.  Be aware, that it will prevent the CAM from fully starting up - but you'll be able to access the CAM via the UART adapter without password. just enter `root` as username at the login prompt.
+* You can create a script via the second method to prevent the password being randomly changed.
+ 1. Activate the development mode
+ 2. login to the device and change to /dev_data by executing `cd /dev_data`
+ 3. run the following script (copy and paste it to the terminal, press enter after the last line)
+```echo "#!/bin/sh" >>dev_pwd.sh
+echo while true >>dev_pwd.sh
+echo do >>dev_pwd.sh
+echo   echo setting root pwd to root >>dev_pwd.sh
+echo   "echo \"root:root\"|chpasswd" >>dev_pwd.sh
+echo   sleep 10 >>dev_pwd.sh
+echo done >>dev_pwd.sh
+echo  >>dev_pwd.sh
+
+echo "/mnt/mtd/dev_data/dev_pwd.sh &" >>dev_init.sh
+echo >>dev_init.sh```
+
+
