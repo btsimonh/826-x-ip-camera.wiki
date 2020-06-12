@@ -157,7 +157,7 @@ NOTE: The CAM is configured to set the root password to a random string periodic
 6. Insert the SD card into the device
 7. execute the command `mmc rescan`
 8. Load the file from the SD card into RAM `fatload mmc 0:1 2000000 user0new.img`: if this command fails try this one: `fatload mmc 0:0 2000000 user0new.img`.
-9. update the flash memory from RAM with the following command `sf update 2000000 xxx yyy`, where yyy is the start adress of the USER0 partition and yyy is the size of the USER0 partition. In this example it looks like this: `sf update 2000000 900000 6F0000`
+9. update the flash memory from RAM with the following command `sf update 2000000 xxx yyy`, where `xxx `is the start address of the USER0 partition and `yyy `is the size of the USER0 partition. In our example it would look like this `sf update 2000000 900000 6F0000`
 You'll see a output tell you how many bytes have been updated, how many (unchanged) bytes have been skipped, etc..
 10. Eject the sd card and reset the CAM be un- and re-plugging the power of it.
 
