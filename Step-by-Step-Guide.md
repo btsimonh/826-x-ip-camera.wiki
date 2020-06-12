@@ -130,6 +130,8 @@ Our target is the USER0 Partition, in this example starting at `0x900000 `and en
 ## Manipulating the USER0 image
 For this step I highly recommend to use any Linux. If so, you'll need the kernel modules `mtdram` and `mtdblock` available on it. I used Ubuntu 20.04 desktop.
 
+### Changing the data
+
 1. Copy the file to linux
 2. Open a terminal or console. 
 3. load mtd and mtdblock with the following commands:
@@ -143,7 +145,25 @@ For this step I highly recommend to use any Linux. If so, you'll need the kernel
 ### Depending on your goal  you can do now the following
 * You can enable telnet by creating a empty file called "flag_debug_telnet", doing this: `touch ./flag_debug_telnet`. these will allow you to connect to your CAM via telnet, port 9527 (`telnet ip-of-the-cam 9527`).
 * You can enable the development mode by creating an empty file called "flag_debug_dev_start", doing this: `touch ./flag_debug_dev_start`.  Be aware, that it will prevent the CAM from fully starting up - but you'll be able to access the CAM via the UART adapter without password. just enter `root` as username at the login prompt.
-* You can create a script via the second method to prevent the password being randomly changed.
+
+NOTE: The CAM is configured to set the root password to a random string periodically. This prevents one from login in via telnet or the console, if the development mode is not activated. To workaround this and get permanent root access, without the development mode being activated, see the instructions under "Workaround to gain root access" below.
+
+### Save the image back to the device:
+1. Leave the working directory `fs`.
+2. Unmount the file-system `sudo unmount /dev/mtdblock0`
+3. copy the data back into a image file: `dd if=/dev/mtdblock0 of=/path/to/user0new.img`
+4. Format your SD card with FAT32 and but the changed file back on it.
+5. Connect again to the CAM, following the steps under "Connect to the device"
+6. Insert the SD card into the device
+7. execute the command `mmc rescan`
+8. Load the file from the SD card into RAM `fatload mmc 0:1 2000000 user0new.img`: if this command fails try this one: `fatload mmc 0:0 2000000 user0new.img`.
+9. update the flash memory from RAM with the following command `sf update 2000000 xxx yyy`, where yyy is the start adress of the USER0 partition and yyy is the size of the USER0 partition. In this example it looks like this: `sf update 2000000 900000 6F0000`
+You'll see a output tell you how many bytes have been updated, how many (unchanged) bytes have been skipped, etc..
+10. Eject the sd card and reset the CAM be un- and re-plugging the power of it.
+
+## Workaround to gain root access
+Once you activated the development mode you can create a script, which resets the root password periodically.
+NOTE: This didn't work for me and some investigation needs to be done.
  1. Activate the development mode
  2. login to the device and change to /dev_data by executing `cd /dev_data`
  3. run the following script (copy and paste it to the terminal, press enter after the last line)
@@ -158,5 +178,3 @@ echo  >>dev_pwd.sh
 
 echo "/mnt/mtd/dev_data/dev_pwd.sh &" >>dev_init.sh
 echo >>dev_init.sh```
-
-
