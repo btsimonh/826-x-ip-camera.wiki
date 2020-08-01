@@ -136,7 +136,7 @@ For this step I highly recommend to use any Linux. If so, you'll need the kernel
 2. Open a terminal or console. 
 3. load mtd and mtdblock with the following commands:
 `sudo modprobe mtdram total_size=xxx`, where xx must match your partition size (take the size, convert it to decimal and divide it by 1024). In our case it's the size is 16319: so `sudo modprobe mtdram total_size=16319`
-4. Load the block driver, by executing `sudo pordprobe mtdblock`
+4. Load the block driver, by executing `sudo modprobe mtdblock`
 5. Copy the file into the new created mtdblock: `sudo dd if=/path/to/user0.img of=/dev/mtdblock0`
 6. Create a working directory `mkdir fs`
 7. Mount the block device. The Image is a JFFS2 file-system: `sudo mount -t jffs2 /dev/mtdblock0 ./fs`
@@ -150,7 +150,7 @@ NOTE: The CAM is configured to set the root password to a random string periodic
 
 ### Save the image back to the device:
 1. Leave the working directory `fs`.
-2. Unmount the file-system `sudo unmount /dev/mtdblock0`
+2. Unmount the file-system `sudo umount /dev/mtdblock0`
 3. copy the data back into a image file: `dd if=/dev/mtdblock0 of=/path/to/user0new.img`
 4. Format your SD card with FAT32 and but the changed file back on it.
 5. Connect again to the CAM, following the steps under "Connect to the device"
