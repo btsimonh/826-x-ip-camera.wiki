@@ -182,6 +182,6 @@ echo >>dev_init.sh
 
 4. execute `chmod +x /mnt/mtd/dev_data/dev_pwd.sh` to make it executable
 5. execute `reboot`, wait a few seconds and unplug the CAM
-6. powre the CAM again
+6. power the CAM again
 Now you can login via UART adapter / terminal app or if you created the file for telnet via `telnet ip-of-the-cam 9527`.
 You may have to try several times. It's a competition between the reset script above the and script randomly changing the the password.
