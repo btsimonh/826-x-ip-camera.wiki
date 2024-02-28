@@ -13,5 +13,6 @@ View of the top of the board:
 
 
 Text on J3; what does it mean?
+- It looks like "左右" on Chinese or Japanese, and it means "Left Right"
 
 ![text on J3](https://github.com/btsimonh/826-x-ip-camera/blob/master/pictures/j3.jpg)
